@@ -1,0 +1,26 @@
+playbooks:
+  - name: suspicious-console-login
+    when:
+      type: suspicious_console_login
+    then:
+      actions:
+        - name: disable_user
+          args:
+            username: "$event.user"
+        - name: block_ip
+          args:
+            ip: "$event.ip"
+      auto_close: true
+
+  - name: ec2-compromise
+    when:
+      type: ec2_compromise
+    then:
+      actions:
+        - name: isolate_ec2
+          args:
+            instance_id: "$event.resource_id"
+        - name: block_ip
+          args:
+            ip: "$event.attacker_ip"
+      auto_close: true
